@@ -55,7 +55,7 @@ With that context, here’s how I like to break things down when building a Pyth
 
 The `/lib` package is where I place **customizations and extensions to third-party libraries**. It’s essentially my override zone. Anything in `/lib` is tightly coupled to an external dependency.
 
-* In my [`pyswark-lib`][pyswark-github], for example, I extend the `Pydantic BaseModel` with extra features I use consistently across the `pyswark`.
+* In my [`pyswark-lib`][pyswark-github], for example, I extend the `Pydantic BaseModel` with type-preserving serialization and optional version families.
 
     ```python
     from pyswark.lib.pydantic.base import BaseModel

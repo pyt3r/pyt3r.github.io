@@ -25,13 +25,13 @@ Let's walk through an example using a GlueDb instance:
 ```python
 from pyswark.core.io import api
 
-db = api.read( 'pyswark:/data/sma-example.gluedb' )
+db = api.read( 'pyswark:/data/sma-example.pjson' )
 
 ```
 
 > **Note:**  
-> In the URI above, the **pyswark:/** protocol is an alias to the [pyswark-lib/pyswark][pyswark-lib-pyswark] path  
-> When unpacked, the full URI points to [pyswark-lib/pyswark/data/sma-example.gluedb][sma-example-gluedb]
+> In the URI above, the **pyswark:/** protocol is an alias to the [pyswark-lib/pyswark-package/src/pyswark][pyswark-lib-pyswark] path  
+> When unpacked, the full URI points to [pyswark-lib/pyswark-package/src/pyswark/data/sma-example.pjson][sma-example-gluedb]
 
 
 ### Access By Name
@@ -58,7 +58,8 @@ Which outputs:
 {
   "model": "pyswark.core.models.body.Body",
   "contents": {
-    "model": "pyswark.gluedb.models.IoModel",
+    "version": null,
+    "model": "pyswark.gluedb.models.iomodel.IoModel",
     "contents": "{\"uri\": \"pyswark:/data/ohlc-jpm.csv.gz\", \"datahandler\": \"\", \"kw\": {}, \"datahandlerWrite\": \"\", \"kwWrite\": {}}"
   }
 }
@@ -140,10 +141,10 @@ REST-like operations are used to manage the GlueDb instance:
 For example, here's how I used these operations to create and export the `sma-example` database:
 
 ```python
-from pyswark.gluedb import api
+from pyswark.gluedb.db import Db
 from pyswark.core.models import collection, primitive
 
-db = api.newDb()
+db = Db()
 db.post( 'pyswark:/data/ohlc-jpm.csv.gz', name=Enum.JPM )
 db.post( 'pyswark:/data/ohlc-bac.csv.gz', name='BAC' )
 db.post( primitive.Int("60.0"), name='window' )
@@ -154,24 +155,24 @@ db.delete( 'window' )
 ```python
 from pyswark.core.io.api import write
 
-write( db, 'file:./sma-example.gluedb' )
+write( db, 'file:./sma-example.pjson' )
 ```
 
 ### Persisting with Db.connect
 
-In addition to `api.read` and `api.write`, GlueDb supports a context-manager pattern via `Db.connect()`. When `persist=True`, any changes made inside the `with` block are automatically written back to the `.gluedb` file on successful exit:
+In addition to `api.read` and `api.write`, GlueDb supports a context-manager pattern via `Db.connect()`. When `persist=True`, any changes made inside the `with` block are automatically written back to the catalog file on successful exit:
 
 ```python
 from pyswark.gluedb.db import Db
 from pyswark.core.models import collection
 
 # Open an existing catalog with auto-save on exit
-with Db.connect('file:./sma-example.gluedb', persist=True) as db:
+with Db.connect('file:./sma-example.pjson', persist=True) as db:
     db.post( collection.Dict({ "window": 120 }), name='kwargs_120' )
-    # On exit: writes to file:./sma-example.gluedb
+    # On exit: writes to file:./sma-example.pjson
 
 # Verify the change persisted
-db = Db.connect('file:./sma-example.gluedb')
+db = Db.connect('file:./sma-example.pjson')
 print( db.getNames() )
 # ['JPM', 'BAC', 'kwargs', 'kwargs_120']
 ```
@@ -184,9 +185,9 @@ This is especially useful for workflows where the catalog is both read and updat
 GlueDb was originally built to support analytics workflows by acting as a lightweight configuration layer for data artifacts, like in the following example:
 
 ```python
-from pyswark.gluedb import api
+from pyswark.core.io import api
 
-db = api.read( 'pyswark:/data/sma-example.gluedb' )
+db = api.read( 'pyswark:/data/sma-example.pjson' )
 
 # extract the data
 Enum   = db.enum
@@ -226,6 +227,6 @@ GlueDb is ideal for developers, ML practitioners, and data wranglers who want a 
 Thanks for reading.
 
 
-[pyswark-lib-pyswark]: https://github.com/pyt3r/pyswark-package/blob/master/pyswark
-[sma-example-gluedb]: https://github.com/pyt3r/pyswark-package/blob/master/pyswark/data/sma-example.gluedb
+[pyswark-lib-pyswark]: https://github.com/pyt3r/pyswark-lib/blob/master/pyswark-package/src/pyswark
+[sma-example-gluedb]: https://github.com/pyt3r/pyswark-lib/blob/master/pyswark-package/src/pyswark/data/sma-example.pjson
 [sma-plot]: ../assets/2025-06-04-sma-plot.png
