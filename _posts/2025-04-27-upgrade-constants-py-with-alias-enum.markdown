@@ -8,7 +8,7 @@ tags:   enum
 ## Table of Contents
 1. [The Implementation](#the-implementation)
 2. [Handling Duplicates](#handling-duplicates)
-3. [aenum vs enum](#aenum-vs-enum)
+3. [Keeping equal values distinct](#keeping-equal-values-distinct)
 4. [Final Thoughts](#final-thoughts)
 
 
@@ -17,13 +17,13 @@ Recently, I realized I needed a better way to manage and interact with constants
 While dictionaries can store aliases as key-value pairs, they don’t expose their keys as class attributes, a feature I appreciate when working with enums.
 However, while enums were closer to what I needed, they still didn’t fully solve the problem.
 
-So, I decided to patch Python’s `Enum` class (more specifically, `aenum.Enum`) to handle these cases more elegantly.
+So, I decided to build an `AliasEnum` on top of the standard library `enum.Enum` to handle these cases more elegantly.
 
 ---
 
 ## The Implementation
 
-Using an extended `aenum.Enum` class called [`AliasEnum`][pyswark-enum-github], I can define constants with multiple aliases and look them up flexibly.
+Using [`AliasEnum`][pyswark-enum-github], I can define constants with multiple aliases and look them up flexibly.
 
 Here's an example:
 
@@ -86,33 +86,27 @@ This ensures that alias collisions are caught early rather than causing subtle b
 
 ---
 
-## aenum vs enum
+## Keeping equal values distinct
 
-I extended the advanced enum library (`aenum`) rather than the standard `enum` library.
-
-The standard `enum.Enum` class uses internal aliasing, whereas `aenum.Enum` offers a way to bypass this behavior.
-
-This is best illustrated in the following snippet:
+The standard `enum.Enum` class collapses members that share a value. `AliasEnum` keeps those members distinct, so equal values stay separate objects.
 
 ```python
 import enum
-import aenum
+from pyswark.lib.aenum import AliasEnum
 
 class EnumGuitarists( enum.Enum ):
     CREAM       = 'Eric Clapton'
     BLIND_FAITH = 'Eric Clapton'
-    
-class AenumGuitarists( aenum.Enum ):
-    _settings_ = aenum.NoAlias
-    
+
+class AliasGuitarists( AliasEnum ):
     CREAM       = 'Eric Clapton'
     BLIND_FAITH = 'Eric Clapton'
 
-print( EnumGuitarists.CREAM is EnumGuitarists.BLIND_FAITH ) # prints True
-print( AenumGuitarists.CREAM is AenumGuitarists.BLIND_FAITH ) # prints False
+print( EnumGuitarists.CREAM is EnumGuitarists.BLIND_FAITH )   # prints True
+print( AliasGuitarists.CREAM is AliasGuitarists.BLIND_FAITH ) # prints False
 ```
 
-Bypassing the standard behavior keeps each member memory-independent, which was required for my `AliasEnum` implementation.
+Keeping each member independent is what lets `AliasEnum` attach a different alias set to members that happen to share a value.
 
 
 ---
@@ -123,4 +117,4 @@ If you often find yourself stuck between messy dictionaries and rigid enums, giv
 It's made the constants in my codebases cleaner and more maintainable.
 
 
-[pyswark-enum-github]: https://github.com/pyt3r/pyswark-lib/blob/master/pyswark/lib/aenum.py
+[pyswark-enum-github]: https://github.com/pyt3r/pyswark-lib/blob/master/pyswark-package/src/pyswark/lib/aenum.py
