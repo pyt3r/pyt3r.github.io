@@ -23,11 +23,13 @@
     </div>
     <div class="site-header-end">
       {%- include social-icons.html -%}
+      {%- unless home_active -%}
       <nav class="site-nav" aria-label="Primary">
         <a class="site-tab{% if projects_active %} is-active{% endif %}" href="{{ '/projects/' | relative_url }}"{% if projects_active %} aria-current="page"{% endif %}>Projects</a>
         <a class="site-tab{% if posts_active %} is-active{% endif %}" href="{{ '/posts/' | relative_url }}"{% if posts_active %} aria-current="page"{% endif %}>Posts</a>
         <a class="site-tab{% if resume_active %} is-active{% endif %}" href="{{ '/resume/' | relative_url }}"{% if resume_active %} aria-current="page"{% endif %}>Resume</a>
       </nav>
+      {%- endunless -%}
     </div>
   </div>
 </header>
