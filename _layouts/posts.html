@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<section class="posts">
+  <p class="eyebrow">{{ page.eyebrow | default: "Writing" | escape }}</p>
+  <h1 class="page-heading">{{ page.title | escape }}</h1>
+  {{ content }}
+
+  {%- if site.posts.size > 0 -%}
+    <ol class="post-list">
+      {%- for post in site.posts -%}
+        <li class="post-card">
+          <p class="post-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+          </p>
+          <h2 class="post-card-title">
+            <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+          </h2>
+        </li>
+      {%- endfor -%}
+    </ol>
+  {%- endif -%}
+</section>

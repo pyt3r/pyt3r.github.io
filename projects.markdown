@@ -17,9 +17,10 @@ permalink: /projects/
   </article>
 
   <article class="project-card">
-    <h2>pyswark</h2>
+    <h2><a href="{{ '/projects/pyswark/' | relative_url }}">pyswark</a></h2>
     <p>A swiss-army Python library for serialization, unified I/O, data catalogs, and workflows. Use it to move models and files across local disks, object stores, and notebooks with one API.</p>
     <ul class="link-row">
+      <li><a href="{{ '/projects/pyswark/' | relative_url }}">Product page</a></li>
       <li><a href="https://github.com/pyt3r/pyswark-lib">GitHub</a></li>
       <li><a href="https://pyswark-lib.readthedocs.io/en/latest/">Docs</a></li>
       <li><a href="https://pypi.org/project/pyswark/">PyPI</a></li>
@@ -32,9 +33,10 @@ permalink: /projects/
   </article>
 
   <article class="project-card">
-    <h2>GlueDb</h2>
+    <h2><a href="{{ '/projects/gluedb/' | relative_url }}">GlueDb</a></h2>
     <p>A named catalog of heterogeneous artifacts: files, models, config, and serialized objects, addressed by name and URI. It sits on pyswark so analytics workflows can keep mixed data in one place.</p>
     <ul class="link-row">
+      <li><a href="{{ '/projects/gluedb/' | relative_url }}">Product page</a></li>
       <li><a href="{% post_url 2025-06-04-intro-to-gluedb %}">Intro to GlueDb</a></li>
     </ul>
   </article>
