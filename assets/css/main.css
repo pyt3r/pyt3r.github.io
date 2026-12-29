@@ -25,6 +25,8 @@
 
 html {
   background: var(--bg);
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
 }
 
 body.site-body {
@@ -71,9 +73,22 @@ body.site-body {
 .cosmic-wash {
   z-index: 0;
   background:
-    radial-gradient(ellipse 80% 50% at 80% -10%, rgba(0, 0, 242, 0.28), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 10% 110%, rgba(20, 40, 140, 0.22), transparent 50%),
-    linear-gradient(180deg, rgba(5, 6, 13, 0.2), rgba(5, 6, 13, 0.85));
+    radial-gradient(ellipse 90% 55% at 78% -8%, rgba(0, 0, 242, 0.46), transparent 58%),
+    radial-gradient(ellipse 70% 48% at 8% 108%, rgba(18, 48, 180, 0.34), transparent 52%),
+    linear-gradient(180deg, rgba(5, 6, 13, 0.08), rgba(5, 6, 13, 0.78));
+}
+
+.moon {
+  pointer-events: none;
+  position: fixed;
+  top: calc(var(--header-h) + 1.6rem);
+  right: 8%;
+  z-index: 0;
+  width: min(18vw, 11rem);
+  height: min(18vw, 11rem);
+  opacity: 0.58;
+  background: url("../moon.png") center / contain no-repeat;
+  filter: drop-shadow(0 0 18px rgba(220, 226, 240, 0.18));
 }
 
 .grain {
@@ -130,6 +145,13 @@ body.site-body {
   padding: 0.85rem 0;
 }
 
+.site-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
 .site-title {
   color: var(--ink);
   font-family: var(--font-display);
@@ -138,6 +160,18 @@ body.site-body {
   letter-spacing: 0.14em;
   text-decoration: none;
   text-transform: uppercase;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .site-header-end {
@@ -251,15 +285,18 @@ body.site-body {
 }
 
 .post-card-title a,
-.project-card h2 a {
+.project-card h2 a,
+.project-card h3 a {
   color: var(--ink);
   text-decoration: none;
 }
 
 .post-card-title a:hover,
 .project-card h2 a:hover,
+.project-card h3 a:hover,
 .post-content a:hover,
-.page-body a:hover {
+.page-body a:hover,
+.not-found a:hover {
   color: #fff;
 }
 
@@ -394,6 +431,7 @@ body.site-body {
 }
 
 .project-card h2,
+.project-card h3,
 .resume-card h2 {
   margin: 0 0 0.55rem;
   font-family: var(--font-display);
@@ -401,6 +439,165 @@ body.site-body {
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.not-found a {
+  color: var(--accent-soft);
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 40rem;
+  margin: 1.5rem auto 0;
+}
+
+.json-console {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.55rem;
+  background: rgba(8, 11, 22, 0.88);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 242, 0.18),
+    0 24px 48px rgba(0, 0, 0, 0.38);
+}
+
+.json-console-head,
+.json-console-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 1rem;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.json-console-head {
+  border-bottom: 1px solid var(--line);
+}
+
+.json-console-dots {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.json-console-dots span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: rgba(183, 179, 170, 0.55);
+}
+
+.json-console-dots span:nth-child(1) { background: #ff6b6b; }
+.json-console-dots span:nth-child(2) { background: #f0c14d; }
+.json-console-dots span:nth-child(3) { background: #5dce7a; }
+
+.json-console-file {
+  margin-left: auto;
+  color: var(--ink);
+}
+
+.json-console-body {
+  margin: 0;
+  padding: 1.25rem 1.2rem 1.35rem;
+  overflow-x: auto;
+  color: #d5d8e6;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.json-console-body code {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.json-key { color: #8cb8ff; }
+.json-string { color: #e2c48a; }
+.json-punct { color: #9aa3c2; }
+
+.json-console-foot {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+}
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.home-link:hover,
+.home-link:focus-visible {
+  color: #fff;
+  border-color: var(--line-strong);
+  background: rgba(0, 0, 242, 0.22);
+}
+
+.home-link:first-child {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.home-link:first-child:hover,
+.home-link:first-child:focus-visible {
+  background: #1a1aff;
+  border-color: #1a1aff;
+}
+
+.home-grid,
+.scanline {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+}
+
+.home-grid {
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(109, 124, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109, 124, 255, 0.09) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 78%);
+}
+
+.scanline {
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(180, 200, 255, 0.08) 48%,
+    rgba(220, 230, 255, 0.16) 50%,
+    rgba(180, 200, 255, 0.08) 52%,
+    transparent 100%
+  );
+  background-size: 100% 220%;
+  background-position: 0 18%;
+  mix-blend-mode: screen;
+  opacity: 0.7;
 }
 
 .project-card p,
@@ -628,6 +825,32 @@ body.site-body {
   .site-footer-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .home {
+    margin-top: 0.4rem;
+  }
+
+  .json-console-body {
+    padding: 1.05rem 0.95rem 1.15rem;
+    font-size: 0.8rem;
+  }
+
+  .moon {
+    top: auto;
+    right: 0.9rem;
+    bottom: 16%;
+    width: 5.6rem;
+    height: 5.6rem;
+    opacity: 0.46;
+  }
+
+  .home-links {
+    flex-direction: column;
+  }
+
+  .home-link {
+    width: 100%;
   }
 }
 

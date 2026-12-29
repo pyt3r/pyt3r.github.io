@@ -2,22 +2,34 @@
 layout: default
 ---
 <section class="home">
-  <p class="eyebrow">Writing</p>
-  <h1 class="page-heading">Posts</h1>
-  {{ content }}
+  <h1 class="visually-hidden">{{ page.title | escape }}</h1>
 
-  {%- if site.posts.size > 0 -%}
-    <ol class="post-list">
-      {%- for post in site.posts -%}
-        <li class="post-card">
-          <p class="post-meta">
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-          </p>
-          <h2 class="post-card-title">
-            <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-          </h2>
-        </li>
-      {%- endfor -%}
-    </ol>
-  {%- endif -%}
+  <aside class="json-console" aria-label="about-me.json">
+    <div class="json-console-head">
+      <span class="json-console-dots" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="json-console-file">about-me.json</span>
+    </div>
+    <pre class="json-console-body"><code>{
+  <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-string">"Peter B"</span><span class="json-punct">,</span>
+  <span class="json-key">"focus"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+    <span class="json-string">"ai-assisted software engineering"</span><span class="json-punct">,</span>
+    <span class="json-string">"robust SDLCs"</span><span class="json-punct">,</span>
+    <span class="json-string">"quant development"</span>
+  <span class="json-punct">]</span><span class="json-punct">,</span>
+  <span class="json-key">"currently"</span><span class="json-punct">:</span> <span class="json-string">"building tools for developers and modelers at a large bank"</span>
+<span class="json-punct">};</span></code></pre>
+    <div class="json-console-foot">
+      <span>UTF-8</span>
+    </div>
+  </aside>
+
+  <nav class="home-links" aria-label="Explore">
+    <a class="home-link" href="{{ '/projects/' | relative_url }}">Explore my projects</a>
+    <a class="home-link" href="{{ '/posts/' | relative_url }}">Read my posts</a>
+    <a class="home-link" href="{{ '/resume/' | relative_url }}">View my resume</a>
+  </nav>
 </section>

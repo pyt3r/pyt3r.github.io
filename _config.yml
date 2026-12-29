@@ -1,14 +1,26 @@
 # Site settings
 title: Peter B
+role: software engineer / quant developer
 email: pyt3r.b@gmail.com
+tagline: software engineer / quant developer
 description: >-
-  Posts, projects, and a short resume.
+  Software engineer and quant developer.
 author: Peter B
 domain: pyt3r.github.io
 baseurl: ""
 url: "https://pyt3r.github.io"
 github_username: pyt3r
 linkedin_username: peterb0
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/og.png
+        width: 1200
+        height: 630
+        alt: Peter B, software engineer and quant developer
 
 # Build settings
 theme: null

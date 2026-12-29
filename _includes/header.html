@@ -1,8 +1,12 @@
 {%- assign current_url = page.url | default: '/' -%}
+{%- assign home_active = false -%}
 {%- assign posts_active = false -%}
 {%- assign projects_active = false -%}
 {%- assign resume_active = false -%}
-{%- if page.layout == 'post' or current_url == '/' or page.path == 'index.markdown' -%}
+{%- if current_url == '/' or page.path == 'index.markdown' -%}
+  {%- assign home_active = true -%}
+{%- endif -%}
+{%- if page.layout == 'post' or current_url == '/posts/' or page.path == 'posts.markdown' -%}
   {%- assign posts_active = true -%}
 {%- endif -%}
 {%- if current_url contains '/projects' -%}
@@ -14,12 +18,14 @@
 
 <header class="site-header" role="banner">
   <div class="site-header-inner">
-    <a class="site-title" rel="author" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <div class="site-brand">
+      <a class="site-title" rel="author" href="{{ '/' | relative_url }}"{% if home_active %} aria-current="page"{% endif %}>{{ site.title | escape }}</a>
+    </div>
     <div class="site-header-end">
       {%- include social-icons.html -%}
       <nav class="site-nav" aria-label="Primary">
-        <a class="site-tab{% if posts_active %} is-active{% endif %}" href="{{ '/' | relative_url }}"{% if posts_active %} aria-current="page"{% endif %}>Posts</a>
         <a class="site-tab{% if projects_active %} is-active{% endif %}" href="{{ '/projects/' | relative_url }}"{% if projects_active %} aria-current="page"{% endif %}>Projects</a>
+        <a class="site-tab{% if posts_active %} is-active{% endif %}" href="{{ '/posts/' | relative_url }}"{% if posts_active %} aria-current="page"{% endif %}>Posts</a>
         <a class="site-tab{% if resume_active %} is-active{% endif %}" href="{{ '/resume/' | relative_url }}"{% if resume_active %} aria-current="page"{% endif %}>Resume</a>
       </nav>
     </div>
