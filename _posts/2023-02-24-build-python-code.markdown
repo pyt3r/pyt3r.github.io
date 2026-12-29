@@ -3,6 +3,7 @@ layout: post
 title:  Build and Release Python Code with Conda
 date:   2023-02-23 12:00:00 -0000
 tags: conda, anaconda, python, azure, pipelines, build, package, test, upload, release, devops, makefile
+mermaid: true
 ---
 
 Building and releasing packages gives developers a mechanism to securely transfer versions of their code 
@@ -21,7 +22,15 @@ to build and release the code saved in
 - Understand Makefiles
 
 
-![asset]
+```mermaid
+flowchart LR
+  env["Create the Environment"]
+  build["Build the Package"]
+  test["Test the Package"]
+  release["Release the Package"]
+
+  env --> build --> test --> release
+```
 
 
 ### 1. Create the Environment
@@ -119,6 +128,5 @@ has been configured in [template-package/azure-pipelines.yml].
 [mini-conda]: https://docs.conda.io/en/latest/miniconda.html
 [template-repository]: https://github.com/pyt3r/template-package
 [template-package/ci/test-env-requirements.yml]: https://github.com/pyt3r/template-package/blob/master/ci/test-env-requirements.yml
-[asset]: ../assets/2023-02-24-build-python-code.png
 [azure-build]: https://dev.azure.com/pyt3r/template/_build
 [template-package/azure-pipelines.yml]: https://github.com/pyt3r/template-package/blob/master/azure-pipelines.yml

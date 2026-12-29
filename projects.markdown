@@ -27,7 +27,8 @@ permalink: /projects/
     <p>Related posts:
       <a href="{% post_url 2025-06-04-intro-to-gluedb %}">Intro to GlueDb</a>,
       <a href="{% post_url 2026-02-25-managing-credentials-with-pyswark-sekrets %}">Sekrets</a>,
-      <a href="{% post_url 2024-08-15-pydantic-serialization %}">Pydantic serialization</a>.
+      <a href="{% post_url 2024-08-15-pydantic-serialization %}">Pydantic serialization</a>,
+      <a href="{% post_url 2026-12-29-pydantic-model-versioning %}">Pydantic model versioning</a>.
     </p>
   </article>
 

@@ -3,6 +3,7 @@ layout: post
 title:  A Simple Trick to (De)serialize Any Pydantic Model
 date:   2024-08-15 12:00:00 -0000
 tags: pydantic, python, serializaton, typing
+mermaid: true
 ---
 > **Note:**  
 > A version of this post was also published on [LevelUpCoding][level-up-coding].
@@ -46,6 +47,24 @@ mulder = Character( **mulder_model_dump )
 
 The process of serializing and deserializing `mulder` can be generalized into the following four steps.
 
+```mermaid
+flowchart LR
+  subgraph ser["Serialization"]
+    model["Pydantic Model Object"]
+    dump["Python Dictionary"]
+    json["JSON String"]
+    model -->|"1 model_dump"| dump
+    dump -->|"2 json.dumps"| json
+  end
+  subgraph de["Deserialization"]
+    json2["JSON String"]
+    loaded["Python Dictionary"]
+    model2["Pydantic Model Object"]
+    json2 -->|"3 json.loads"| loaded
+    loaded -->|"4 Model(**dict)"| model2
+  end
+```
+
 Seems fine, *right*?
 
 Well, not exactly.
@@ -88,7 +107,21 @@ is to manage this association by dynamically importing the `model` class with [`
 
 The resulting (de)serialization process reduces from four steps to just two.
 
-Versioned model families keep the same envelope. The family URI stays in `model`, and the selected implementation version is stored inside `contents.version`. On load, the registry resolves that version to the matching class.
+```mermaid
+flowchart LR
+  subgraph ser["Serialization"]
+    model["Pydantic Model Object"]
+    json["JSON String"]
+    model -->|"1 ser_des.toJson"| json
+  end
+  subgraph de["Deserialization"]
+    json2["JSON String"]
+    model2["Pydantic Model Object"]
+    json2 -->|"2 ser_des.fromJson"| model2
+  end
+```
+
+Versioned model families keep the same envelope. The family URI stays in `model`, and the selected implementation version is stored inside `contents.version`. On load, the registry resolves that version to the matching class. [Keep Old Pydantic Dumps Loading After a Model Change]({% post_url 2026-12-29-pydantic-model-versioning %}) walks through that.
 
 --- 
 
