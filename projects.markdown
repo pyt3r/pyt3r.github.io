@@ -1,0 +1,49 @@
+---
+layout: page
+title: Projects
+eyebrow: Work
+permalink: /projects/
+---
+
+<div class="project-grid">
+  <article class="project-card">
+    <h2><a href="{{ '/projects/stratum/' | relative_url }}">Stratum</a></h2>
+    <p>A local-first platform for self-hosting, homelabs, and reproducible environments. vmboot turns one inventory file into Debian VMs with Docker and Tailscale access.</p>
+    <ul class="link-row">
+      <li><a href="{{ '/projects/stratum/' | relative_url }}">Product page</a></li>
+      <li><a href="https://github.com/pyt3r/stratum-vmboot">vmboot</a></li>
+      <li><a href="https://github.com/pyt3r/stratum-examples">Examples</a></li>
+    </ul>
+  </article>
+
+  <article class="project-card">
+    <h2>pyswark</h2>
+    <p>A swiss-army Python library for serialization, unified I/O, data catalogs, and workflows. Use it to move models and files across local disks, object stores, and notebooks with one API.</p>
+    <ul class="link-row">
+      <li><a href="https://github.com/pyt3r/pyswark-lib">GitHub</a></li>
+      <li><a href="https://pyswark-lib.readthedocs.io/en/latest/">Docs</a></li>
+      <li><a href="https://pypi.org/project/pyswark/">PyPI</a></li>
+    </ul>
+    <p>Related posts:
+      <a href="{% post_url 2025-06-04-intro-to-gluedb %}">Intro to GlueDb</a>,
+      <a href="{% post_url 2026-02-25-managing-credentials-with-pyswark-sekrets %}">Sekrets</a>,
+      <a href="{% post_url 2024-08-15-pydantic-serialization %}">Pydantic serialization</a>.
+    </p>
+  </article>
+
+  <article class="project-card">
+    <h2>GlueDb</h2>
+    <p>A named catalog of heterogeneous artifacts: files, models, config, and serialized objects, addressed by name and URI. It sits on pyswark so analytics workflows can keep mixed data in one place.</p>
+    <ul class="link-row">
+      <li><a href="{% post_url 2025-06-04-intro-to-gluedb %}">Intro to GlueDb</a></li>
+    </ul>
+  </article>
+
+  <article class="project-card">
+    <h2>Springboard</h2>
+    <p>Coursework and a capstone from a 4-month Machine Learning for Engineers program. Mini projects cover exploration, classical models, deep learning, and deployment. The capstone predicts next-day Bitcoin price direction with time-aware validation.</p>
+    <ul class="link-row">
+      <li><a href="https://github.com/pyt3r/springboard-package">GitHub</a></li>
+    </ul>
+  </article>
+</div>

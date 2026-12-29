@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en" }}">
-
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
   {%- include head.html -%}
+  <body class="site-body{% if page.layout %} site-body--{{ page.layout }}{% endif %}">
+    <div class="starfield" aria-hidden="true"></div>
+    <div class="cosmic-wash" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
 
-  <body>
-
+    <a class="skip-link" href="#content">Skip to content</a>
     {%- include header.html -%}
 
-    <main class="page-content" aria-label="Content">
+    <main id="content" class="page-content" aria-label="Content">
       <div class="wrapper">
         {{ content }}
       </div>
@@ -15,6 +17,9 @@
 
     {%- include footer.html -%}
 
+    {%- if page.mermaid -%}
+      <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="{{ '/assets/js/mermaid-init.js' | relative_url }}"></script>
+    {%- endif -%}
   </body>
-
 </html>
