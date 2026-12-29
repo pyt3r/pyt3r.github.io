@@ -76,6 +76,19 @@ body.site-body {
     linear-gradient(180deg, rgba(5, 6, 13, 0.08), rgba(5, 6, 13, 0.78));
 }
 
+.moon {
+  pointer-events: none;
+  position: fixed;
+  top: calc(var(--header-h) + 1.6rem);
+  right: 8%;
+  z-index: 0;
+  width: min(18vw, 11rem);
+  height: min(18vw, 11rem);
+  opacity: 0.58;
+  background: url("../moon.png") center / contain no-repeat;
+  filter: drop-shadow(0 0 18px rgba(220, 226, 240, 0.18));
+}
+
 .grain {
   z-index: 1;
   opacity: 0.09;
@@ -507,7 +520,7 @@ body.site-body {
 .json-punct { color: #9aa3c2; }
 
 .json-console-foot {
-  justify-content: space-between;
+  justify-content: flex-end;
   border-top: 1px solid var(--line);
 }
 
@@ -821,12 +834,13 @@ body.site-body {
     font-size: 0.8rem;
   }
 
-  .json-console-note {
-    display: none;
-  }
-
-  .json-console-foot {
-    justify-content: flex-end;
+  .moon {
+    top: auto;
+    right: 0.9rem;
+    bottom: 16%;
+    width: 5.6rem;
+    height: 5.6rem;
+    opacity: 0.46;
   }
 
   .home-links {
