@@ -1,17 +1,36 @@
 ---
 layout: default
 ---
+<script>
+  (function () {
+    try {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var played = sessionStorage.getItem("homeIntroPlayed") === "1";
+      if (!reduce && !played) {
+        document.documentElement.classList.add("home-intro-pending");
+        window.setTimeout(function () {
+          if (
+            document.documentElement.classList.contains("home-intro-pending") &&
+            !document.querySelector(".json-console.is-playing")
+          ) {
+            document.documentElement.classList.remove("home-intro-pending");
+          }
+        }, 2000);
+      }
+    } catch (e) {}
+  })();
+</script>
 <section class="home">
   <h1 class="visually-hidden">{{ page.title | escape }}</h1>
 
-  <aside class="json-console" aria-label="cd ~">
+  <aside class="json-console" aria-label="about-me.json">
     <div class="json-console-head">
       <span class="json-console-dots" aria-hidden="true">
         <span></span>
         <span></span>
         <span></span>
       </span>
-      <span class="json-console-file">cd ~</span>
+      <span class="json-console-file">about-me.json</span>
     </div>
     <pre class="json-console-body"><code>{
   <span class="json-key">"name"</span><span class="json-punct">:</span> <span class="json-string">"Peter B"</span><span class="json-punct">,</span>
@@ -34,3 +53,4 @@ layout: default
     <a class="home-link" href="{{ '/resume/' | relative_url }}">cd ./resume</a>
   </nav>
 </section>
+<script src="{{ '/assets/js/home-intro.js' | relative_url }}"></script>

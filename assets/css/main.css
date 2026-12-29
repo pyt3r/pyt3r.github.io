@@ -541,10 +541,10 @@ body.site-body {
   min-height: 2.75rem;
   padding: 0.55rem 0.9rem;
   border: 1px solid var(--line);
-  color: var(--ink);
+  color: #d5d8e6;
   font-family: var(--font-mono);
-  font-size: 0.88rem;
-  letter-spacing: 0.02em;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
   text-decoration: none;
   text-transform: none;
 }
@@ -836,6 +836,10 @@ body.site-body {
     font-size: 0.8rem;
   }
 
+  .home-link {
+    font-size: 0.8rem;
+  }
+
   .moon {
     top: auto;
     right: 0.9rem;
@@ -851,6 +855,81 @@ body.site-body {
 
   .home-link {
     width: 100%;
+  }
+}
+
+html.home-intro-pending .json-console:not(.is-playing) .json-console-body code {
+  visibility: hidden;
+}
+
+html.home-intro-pending .home-links {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.home-intro-pending .json-console {
+  animation: home-console-in 0.28s ease-out;
+}
+
+.json-console.is-playing .json-console-body {
+  min-height: 14.5rem;
+}
+
+.home-links.is-ready {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.35s ease;
+}
+
+.home-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.05em;
+  background: #d5d8e6;
+  vertical-align: text-bottom;
+  animation: home-cursor-blink 1s steps(1) infinite;
+}
+
+.vim-tilde {
+  color: #4d5678;
+}
+
+.json-console-foot .json-console-mode {
+  margin-right: auto;
+  color: var(--ink);
+}
+
+@keyframes home-console-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes home-cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.home-intro-pending .json-console-body code,
+  html.home-intro-pending .home-links {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  html.home-intro-pending .json-console,
+  .home-cursor {
+    animation: none;
   }
 }
 
