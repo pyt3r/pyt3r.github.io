@@ -1,0 +1,23 @@
+<ul class="social-icons">
+  {%- if site.github_username -%}
+    <li>
+      <a class="icon-link" href="https://github.com/{{ site.github_username | cgi_escape | escape }}" aria-label="GitHub">
+        {%- include icon-github.svg -%}
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if site.linkedin_username -%}
+    <li>
+      <a class="icon-link" href="https://www.linkedin.com/in/{{ site.linkedin_username | cgi_escape | escape }}" aria-label="LinkedIn">
+        {%- include icon-linkedin.svg -%}
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if site.email -%}
+    <li>
+      <a class="icon-link" href="mailto:{{ site.email | escape }}" aria-label="Email">
+        {%- include icon-mail.svg -%}
+      </a>
+    </li>
+  {%- endif -%}
+</ul>

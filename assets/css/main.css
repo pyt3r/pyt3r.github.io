@@ -140,9 +140,16 @@ body.site-body {
   text-transform: uppercase;
 }
 
-.site-nav {
+.site-header-end {
   display: flex;
   flex: 1 1 16rem;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+.site-nav {
+  display: flex;
   justify-content: flex-end;
   gap: 0.35rem;
 }
@@ -301,7 +308,7 @@ body.site-body {
 
 .post-content a,
 .page-body a,
-.site-footer a {
+.site-footer a:not(.icon-link) {
   color: var(--accent-soft);
 }
 
@@ -488,21 +495,17 @@ body.site-body {
   text-transform: uppercase;
 }
 
-.footer-links {
+.social-icons {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.7rem 0.85rem;
+  gap: 0.45rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.footer-links a {
-  text-decoration: none;
-}
-
-.footer-icon {
+.icon-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -510,21 +513,22 @@ body.site-body {
   height: 2.75rem;
   border: 1px solid var(--line);
   color: var(--ink);
+  text-decoration: none;
 }
 
-.footer-icon:hover,
-.footer-icon:focus-visible {
+.icon-link:hover,
+.icon-link:focus-visible {
   color: #fff;
   border-color: var(--line-strong);
 }
 
-.footer-icon svg {
+.icon-link svg {
   display: block;
   width: 1.15rem;
   height: 1.15rem;
 }
 
-.footer-icon svg path {
+.icon-link svg path {
   fill: currentColor;
 }
 
@@ -583,6 +587,16 @@ body.site-body {
 @media (max-width: 720px) {
   .site-header-inner {
     align-items: stretch;
+  }
+
+  .site-header-end {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .social-icons {
+    width: 100%;
   }
 
   .site-nav {
