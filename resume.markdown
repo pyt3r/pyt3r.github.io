@@ -50,16 +50,6 @@ redirect_from:
   </div>
 
   <article class="resume-card">
-    <h2>Selected work</h2>
-    <ul>
-      <li>Springboard Machine Learning for Engineers: classical models, deep learning, deployment, and a time-series capstone</li>
-      <li><a href="https://github.com/pyt3r/pyswark-lib">pyswark</a>, a Python library for serialization, unified I/O, catalogs, and workflows</li>
-      <li>GlueDb, a named catalog of files, models, config, and serialized objects</li>
-      <li><a href="{{ '/projects/stratum/' | relative_url }}">Stratum</a>, a local-first platform for self-hosting, homelabs, and reproducible labs</li>
-    </ul>
-  </article>
-
-  <article class="resume-card">
     <h2>Detailed resume</h2>
     <p>For a detailed resume, email <a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a>.</p>
   </article>
