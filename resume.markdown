@@ -11,7 +11,7 @@ redirect_from:
 <div class="resume-grid">
   <article class="resume-card">
     <h2>Experience</h2>
-    <p>Software, quantitative development, and data work spanning more than 10 years at a large bank.</p>
+    <p>Software, quantitative development, and data engineering work spanning more than 10 years at a large bank.</p>
     <ul>
       <li>Led adoption of AI-assisted development tools for 120+ developers and modelers.</li>
       <li>Built credit-risk analytics software for estimation, forecasting, and stress testing.</li>
