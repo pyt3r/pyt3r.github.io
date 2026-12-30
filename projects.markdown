@@ -8,7 +8,7 @@ permalink: /projects/
 <div class="project-grid">
   <article class="project-card">
     <h2><a href="{{ '/projects/stratum/' | relative_url }}">Stratum</a></h2>
-    <p>A local-first platform for self-hosting, homelabs, and reproducible environments. vmboot turns one inventory file into Debian VMs with Docker and Tailscale access.</p>
+    <p>Run notes, photos, home automation, or a small private lab on machines you control. Describe the environment once, then provision and deploy it with vmboot.</p>
     <ul class="link-row">
       <li><a href="{{ '/projects/stratum/' | relative_url }}">Product page</a></li>
       <li><a href="https://github.com/pyt3r/stratum-vmboot">vmboot</a></li>
