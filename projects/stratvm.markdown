@@ -9,7 +9,7 @@ redirect_from:
 mermaid: true
 ---
 
-StratVM lets you run your own private cloud. Host the apps you choose, such as notes, photos, and private LLMs, on spare computers at home, a Linux server you rent, or a mix of both. [stratvm](https://github.com/pyt3r/stratvm) is the command-line tool that turns one inventory file into Debian VMs with Docker and Tailscale access.
+StratVM (pronounced "stratum") lets you run your own private cloud. Host the apps you choose, such as notes, photos, and private LLMs, on spare computers at home, a Linux server you rent, or a mix of both. [stratvm](https://github.com/pyt3r/stratvm) is the command-line tool that turns one inventory file into Debian VMs with Docker and Tailscale access.
 
 ## The problem
 
