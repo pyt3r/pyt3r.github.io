@@ -8,7 +8,7 @@ permalink: /projects/
 <div class="project-grid">
   <article class="project-card">
     <h2><a href="{{ '/projects/stratum/' | relative_url }}">Stratum</a></h2>
-    <p>Run notes, photos, home automation, or a small private lab on machines you control. Describe the environment once, then provision and deploy it with vmboot.</p>
+    <p>Run your own private cloud. Host the apps you choose, such as notes, photos, and private LLMs, on spare computers at home, a Linux server you rent, or a mix of both. Describe the environment once, then provision and deploy it with vmboot.</p>
     <ul class="link-row">
       <li><a href="{{ '/projects/stratum/' | relative_url }}">Product page</a></li>
       <li><a href="https://github.com/pyt3r/stratum-vmboot">vmboot</a></li>
