@@ -55,7 +55,7 @@ flowchart TB
 2. **Provision** the VM with `vmboot create <vm>`.
 3. **Configure** Tailscale, Caddy, and the guest stack from that inventory.
 4. **Deploy** the app. A one-VM lab deploys its own stacks when create finishes.
-5. **Operate** the guest: `vmboot open <vm>`, `vmboot stop` / `vmboot start <vm>`, then `vmboot delete <vm>` when you are done.
+5. **Operate** the guest: `vmboot status`, `vmboot open <vm>`, `vmboot stop` / `vmboot start <vm>`, then `vmboot delete <vm>` when you are done.
 
 ## How to start
 
@@ -69,7 +69,9 @@ You need a Tailscale account. On macOS, install the CLI with Homebrew. `pipx ins
   <li><code>vmboot create dev</code></li>
 </ol>
 
-`vmboot init` writes a starter inventory for a VM named `dev`. Create needs that guest's Tailscale OAuth secret in `secrets/vms/dev/tailscale.env`. Setup does not write that secret. Then `vmboot create dev` builds the VM, installs Docker, and joins the tailnet. `vmboot host create dev` is the same command. The first worked lab in the examples repo boots a personal notes server on one VM.
+`vmboot init` writes a starter inventory for a VM named `dev`. Create needs that guest's Tailscale OAuth secret in `secrets/vms/dev/tailscale.env`. Setup does not write that secret. Then `vmboot create dev` builds the VM, installs Docker, and joins the tailnet. `vmboot status` shows the lab after create. `vmboot host create dev` is the same command. The first worked lab in the examples repo boots a personal notes server on one VM.
+
+Auth keys and tokens live in `secrets/`, which is gitignored. Inventory holds names, tags, and non-secret settings, never `TS_AUTHKEY` or `ghcr-token`. Each guest uses its own Tailscale OAuth client, limited to that guest's tag. `vmboot setup` does not write those secrets. `vmboot tailscale-client <vm>` can provision the guest client after the lab exists. `secrets/ghcr-token` is only for private GHCR images.
 
 ## Links
 
