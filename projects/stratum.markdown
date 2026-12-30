@@ -59,10 +59,10 @@ flowchart TB
 
 ## How to start
 
-You need Python 3.12 or newer and a Tailscale account. Install the CLI with pipx or uv. `vmboot setup` installs Vagrant and the hypervisor tools. `vmboot doctor` checks that they are ready.
+You need a Tailscale account. On macOS, install the CLI with Homebrew. `pipx install vmboot` and `uv tool install vmboot` are the Python install paths. `vmboot setup` installs Vagrant and the hypervisor tools. `vmboot doctor` checks that they are ready.
 
 <ol class="how-to">
-  <li><code>pipx install vmboot</code></li>
+  <li><code>brew install pyt3r/tap/vmboot</code></li>
   <li><code>vmboot setup</code></li>
   <li><code>vmboot doctor</code></li>
   <li><code>vmboot init</code></li>
