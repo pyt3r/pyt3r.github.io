@@ -26,7 +26,7 @@ permalink: /projects/
       <li><a href="https://pypi.org/project/pyswark/">PyPI</a></li>
     </ul>
     <p>Related posts:
-      <a href="{% post_url 2025-06-04-intro-to-gluedb %}">Intro to GlueDb</a>,
+      <a href="{% post_url 2025-06-04-intro-to-folio %}">Intro to Folio</a>,
       <a href="{% post_url 2026-02-25-managing-credentials-with-pyswark-sekrets %}">Sekrets</a>,
       <a href="{% post_url 2024-08-15-pydantic-serialization %}">Pydantic serialization</a>,
       <a href="{% post_url 2026-12-29-pydantic-model-versioning %}">Pydantic model versioning</a>.
@@ -34,11 +34,11 @@ permalink: /projects/
   </article>
 
   <article class="project-card">
-    <h2><a href="{{ '/projects/gluedb/' | relative_url }}">GlueDb</a></h2>
-    <p>Keep the files, settings, and Python objects behind a project in one catalog and reach each one by name. Put a CSV of prices and the window size for an analysis side by side, then load both with the same call. GlueDb ships with pyswark.</p>
+    <h2><a href="{{ '/projects/folio/' | relative_url }}">Folio</a></h2>
+    <p>A lightweight artifact registry for Python projects. Keep datasets, files, settings, and Python objects in one catalog, and let every script reach them by name. Folio ships with pyswark.</p>
     <ul class="link-row">
-      <li><a href="{{ '/projects/gluedb/' | relative_url }}">Product page</a></li>
-      <li><a href="{% post_url 2025-06-04-intro-to-gluedb %}">Intro to GlueDb</a></li>
+      <li><a href="{{ '/projects/folio/' | relative_url }}">Product page</a></li>
+      <li><a href="{% post_url 2025-06-04-intro-to-folio %}">Intro to Folio</a></li>
     </ul>
   </article>
 
