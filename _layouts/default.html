@@ -24,5 +24,9 @@
       <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
       <script src="{{ '/assets/js/mermaid-init.js' | relative_url }}"></script>
     {%- endif -%}
+
+    {%- if jekyll.environment == 'production' -%}
+      <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "179d060895204980a4a3a46df7f9a3e4"}'></script><!-- End Cloudflare Web Analytics -->
+    {%- endif -%}
   </body>
 </html>
