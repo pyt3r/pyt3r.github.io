@@ -851,10 +851,13 @@ body.site-body {
 
   .home-links {
     flex-direction: column;
+    width: max-content;
+    margin-inline: auto;
   }
 
   .home-link {
     width: 100%;
+    justify-content: flex-start;
   }
 }
 
