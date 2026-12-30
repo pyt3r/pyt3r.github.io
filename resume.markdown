@@ -46,6 +46,6 @@ redirect_from:
 
   <article class="resume-card">
     <h2>Detailed resume</h2>
-    <p>For a detailed resume, email <a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a>.</p>
+    <p>For a detailed resume, drop me a line: <a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a>.</p>
   </article>
 </div>
