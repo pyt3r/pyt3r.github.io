@@ -22,7 +22,7 @@ Describe the environment once in `vm/inventory.toml`. Then provision, connect, a
 ## What you can build
 
 - **A personal notes server.** The first [stratvm-examples](https://github.com/pyt3r/stratvm-examples) lab boots notes on one VM, with Tailscale and Caddy in front.
-- **Other worked labs.** Split notes across VMs, recover from a crash, edit on the host, publish through a private registry, or run a house dashboard and a cold-chain control tower.
+- **Other worked labs.** Split notes across VMs, recover from a crash, edit on the host, publish through a private registry, or run private LLMs.
 - **The same lab on macOS and Linux.** QEMU on macOS and libvirt on Linux boot the same published boxes. Guests are amd64 Debian. They run at full speed on Intel or AMD. On Apple Silicon, QEMU emulates that amd64 guest, so boot and app start are slower. The same box still boots. arm64 boxes are not supported.
 
 ## Architecture
