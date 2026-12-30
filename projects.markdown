@@ -7,12 +7,12 @@ permalink: /projects/
 
 <div class="project-grid">
   <article class="project-card">
-    <h2><a href="{{ '/projects/stratum/' | relative_url }}">Stratum</a></h2>
-    <p>Run your own private cloud. Host the apps you choose, such as notes, photos, and private LLMs, on spare computers at home, a Linux server you rent, or a mix of both. Describe the environment once, then provision and deploy it with vmboot.</p>
+    <h2><a href="{{ '/projects/stratvm/' | relative_url }}">StratVM</a></h2>
+    <p>Run your own private cloud. Host the apps you choose, such as notes, photos, and private LLMs, on spare computers at home, a Linux server you rent, or a mix of both. Describe the environment once, then provision and deploy it with stratvm.</p>
     <ul class="link-row">
-      <li><a href="{{ '/projects/stratum/' | relative_url }}">Product page</a></li>
-      <li><a href="https://github.com/pyt3r/stratum-vmboot">vmboot</a></li>
-      <li><a href="https://github.com/pyt3r/stratum-examples">Examples</a></li>
+      <li><a href="{{ '/projects/stratvm/' | relative_url }}">Product page</a></li>
+      <li><a href="https://github.com/pyt3r/stratvm">stratvm</a></li>
+      <li><a href="https://github.com/pyt3r/stratvm-examples">Examples</a></li>
     </ul>
   </article>
 
