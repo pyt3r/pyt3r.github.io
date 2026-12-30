@@ -23,14 +23,14 @@ I originally developed GlueDb to support my own analytics workflows, where keepi
 Let's walk through an example using a GlueDb instance:
 
 ```python
-from pyswark.core.io import api
+from pyswark.core import io
 
-db = api.read( 'pyswark:/data/sma-example.pjson' )
+db = io.read( 'pyswark://data/sma-example.pjson' )
 
 ```
 
 > **Note:**  
-> In the URI above, the **pyswark:/** protocol is an alias to the [pyswark-lib/pyswark-package/src/pyswark][pyswark-lib-pyswark] path  
+> In the URI above, the **pyswark://** protocol is an alias to the [pyswark-lib/pyswark-package/src/pyswark][pyswark-lib-pyswark] path  
 > When unpacked, the full URI points to [pyswark-lib/pyswark-package/src/pyswark/data/sma-example.pjson][sma-example-gluedb]
 
 
@@ -38,55 +38,48 @@ db = api.read( 'pyswark:/data/sma-example.pjson' )
 
 With the instance loaded, we can view the names tagged to each record.  
 
-Gluedb ensures that names in each instance are unique.
+GlueDb ensures that names in each instance are unique.
 
 ```python
-print( db.getNames() )
+print( db.names() )
 # ['JPM', 'BAC', 'kwargs']
 ```
 
-We can get the record for a data artifact based on its name:
+We can get the model for a data artifact based on its name:
 
 ```python
-record = db.get( 'JPM' )
-print( record.body.toJson() )
+model = db.get_model( 'JPM' )
+print( type( model ))
+# <class 'pyswark.gluedb.models.iomodel.IoModel'>
+
+print( model.model_dump_json( indent=2 ))
 ```
 
 Which outputs:
 
 ```json
 {
-  "model": "pyswark.core.models.body.Body",
-  "contents": {
-    "version": null,
-    "model": "pyswark.gluedb.models.iomodel.IoModel",
-    "contents": "{\"uri\": \"pyswark:/data/ohlc-jpm.csv.gz\", \"datahandler\": \"\", \"kw\": {}, \"datahandlerWrite\": \"\", \"kwWrite\": {}}"
-  }
+  "uri": "pyswark:/data/ohlc-jpm.csv.gz"
 }
 ```
 
-We can then acquire the contents of the record:
+This model is a link to a compressed CSV file. The sample catalog was saved with the older `pyswark:/` spelling, which GlueDb still reads.
+
+We can then read the final data artifact from the model:
 
 ```python
-record   = db.get( 'JPM' )
-contents = record.acquire()
-print( type( contents ))
-# <class 'pyswark.gluedb.models.IoModel'>
-```
-
-And from the contents, we can extract the final data artifact:
-
-```python
-JPM = contents.extract()
+JPM = model.read()
 print( JPM.head(2) )
 ```
 
 Which outputs:
-```mathematica
-             Open   High    Low  Close   Volume  Ex-Dividend  Split Ratio 
-Date                                                                        
-1983-12-30  44.00  44.50  43.50   44.0  47000.0          0.0          1.0   
-1984-01-03  43.94  44.25  43.62   44.0  85667.0          0.0          1.0   
+```text
+             Open   High    Low  ...  Adj. Low  Adj. Close  Adj. Volume
+Date                             ...
+1983-12-30  44.00  44.50  43.50  ...  3.039391    3.074327     211500.0
+1984-01-03  43.94  44.25  43.62  ...  3.047776    3.074327     385501.5
+
+[2 rows x 12 columns]
 ```
 
 You can also extract the artifact in one call:
@@ -100,34 +93,17 @@ JPM  = db.extract( Enum.JPM ) # via enum
 
 ### Access by Query
 
-SQLModel expressions are supported in GlueDb:
+GlueDb can also find records with `query`, which filters on a record's name, model type, or the dates it was created and modified:
 
 ```python
-from sqlmodel import Session, select
+recordsBefore2026 = db.query( where={'created_before': '2026-01-01'} )
+recordsAfter2026  = db.query( where={'created_after': '2026-01-01'} )
 
-sqlDb = db.asSQLModel()  # convert gluedb to sqlmodel
+print([ r.info.name for r in recordsBefore2026 ])
+# ['JPM', 'BAC']
 
-with Session( sqlDb.engine ) as session:
-
-    recordsBefore2026 = session.exec( 
-        select( sqlDb.RECORD )
-        .join( sqlDb.INFO )
-        .where( sqlDb.INFO.date_created < '2026-01-01' )
-    ).all()
-
-    recordsAfter2026 = session.exec( 
-        select( sqlDb.RECORD )
-        .join( sqlDb.INFO )
-        .where( sqlDb.INFO.date_created >= '2026-01-01' )
-    ).all()
-
-    print([ r.asModel().info.name for r in recordsBefore2026 ])
-    # ['JPM', 'BAC']
-
-    print([ r.asModel().info.name for r in recordsAfter2026 ])
-    # ['kwargs']
-
-sqlDb.dispose() # dispose the sqlmodel engine to release the connection pool
+print([ r.info.name for r in recordsAfter2026 ])
+# ['kwargs']
 ```
 
 ## Managing Data Artifacts
@@ -142,42 +118,56 @@ For example, here's how I used these operations to create and export the `sma-ex
 
 ```python
 from pyswark.gluedb.db import Db
-from pyswark.core.models import collection, primitive
 
 db = Db()
-db.post( 'pyswark:/data/ohlc-jpm.csv.gz', name=Enum.JPM )
-db.post( 'pyswark:/data/ohlc-bac.csv.gz', name='BAC' )
-db.post( primitive.Int("60.0"), name='window' )
-db.post( collection.Dict({ "window": 60 }), name='kwargs' )
+db.post( 'pyswark://data/ohlc-jpm.csv.gz', name=Enum.JPM )
+db.post( 'pyswark://data/ohlc-bac.csv.gz', name='BAC' )
+db.post( 60, name='window' )
+db.post( { "window": 30 }, name='kwargs' )
+db.put( { "window": 60 }, name='kwargs' ) # update the existing record
 db.delete( 'window' )
 ```
 
-```python
-from pyswark.core.io.api import write
+GlueDb turns a `Path`, a dict with a `uri` key, or a string it recognizes as a readable location (such as a URL or a filename ending in `.csv`) into a link, and stores other plain values inline.
 
-write( db, 'file:./sma-example.pjson' )
+We can then save the catalog to a file:
+
+```python
+db.save( 'sma-example.pjson' )
 ```
 
-### Persisting with Db.connect
+### Persisting with Db.open
 
-In addition to `api.read` and `api.write`, GlueDb supports a context-manager pattern via `Db.connect()`. When `persist=True`, any changes made inside the `with` block are automatically written back to the catalog file on successful exit:
+`Db.open()` opens a catalog from a file, or starts an empty one when the file is missing. It also works as a context manager, which closes the catalog when the `with` block ends. A flat file such as `.pjson` is loaded into memory, and `db.save()` writes your changes back:
 
 ```python
 from pyswark.gluedb.db import Db
-from pyswark.core.models import collection
 
-# Open an existing catalog with auto-save on exit
-with Db.connect('file:./sma-example.pjson', persist=True) as db:
-    db.post( collection.Dict({ "window": 120 }), name='kwargs_120' )
-    # On exit: writes to file:./sma-example.pjson
+# Open an existing catalog and save changes back to it
+with Db.open( 'sma-example.pjson' ) as db:
+    db.post( { "window": 120 }, name='kwargs_120' )
+    db.save() # writes to sma-example.pjson
 
 # Verify the change persisted
-db = Db.connect('file:./sma-example.pjson')
-print( db.getNames() )
-# ['JPM', 'BAC', 'kwargs', 'kwargs_120']
+with Db.open( 'sma-example.pjson' ) as db:
+    print( db.names() )
+    # ['JPM', 'BAC', 'kwargs', 'kwargs_120']
 ```
 
-This is especially useful for workflows where the catalog is both read and updated in place, without having to manually call `api.write`.
+A `.db` file is a SQLite database, and it saves each write immediately:
+
+```python
+with Db.open( 'sma-example.db' ) as db:
+    db.post( { "window": 60 }, name='kwargs' )
+
+with Db.open( 'sma-example.db' ) as db:
+    print( db.names() )
+    # ['kwargs']
+```
+
+This is especially useful for workflows where the catalog is both read and updated in place, without having to call `db.save()`.
+
+`Db.open()` also accepts `.json` and `.yaml` files, which hold a plain mapping of names to values. Like `.pjson`, they are written by `db.save()`.
 
 
 ## Use Cases
@@ -185,9 +175,9 @@ This is especially useful for workflows where the catalog is both read and updat
 GlueDb was originally built to support analytics workflows by acting as a lightweight configuration layer for data artifacts, like in the following example:
 
 ```python
-from pyswark.core.io import api
+from pyswark.core import io
 
-db = api.read( 'pyswark:/data/sma-example.pjson' )
+db = io.read( 'pyswark://data/sma-example.pjson' )
 
 # extract the data
 Enum   = db.enum
@@ -218,7 +208,7 @@ GlueDb’s flexibility makes it a good fit for a range of domains beyond analyti
 
 * **Reproducible Research**
 
-  Version and reference datasets consistently to support transparency and replicability in published work.
+  Name and reference datasets consistently to support transparency and replicability in published work.
 
 ## Final Thoughts
 

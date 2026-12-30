@@ -35,7 +35,7 @@ permalink: /projects/
 
   <article class="project-card">
     <h2><a href="{{ '/projects/gluedb/' | relative_url }}">GlueDb</a></h2>
-    <p>A named catalog of heterogeneous artifacts: files, models, config, and serialized objects, addressed by name and URI. It sits on pyswark so analytics workflows can keep mixed data in one place.</p>
+    <p>Keep the files, settings, and Python objects behind a project in one catalog and reach each one by name. Put a CSV of prices and the window size for an analysis side by side, then load both with the same call. GlueDb ships with pyswark.</p>
     <ul class="link-row">
       <li><a href="{{ '/projects/gluedb/' | relative_url }}">Product page</a></li>
       <li><a href="{% post_url 2025-06-04-intro-to-gluedb %}">Intro to GlueDb</a></li>
