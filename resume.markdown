@@ -29,7 +29,7 @@ redirect_from:
         <li>SQL and data modeling for research datasets</li>
         <li>Pandas, NumPy, and batch data processing</li>
         <li>CI/CD, automated testing, and release workflows</li>
-        <li>Docker and Linux</li>
+        <li>Docker and VMs</li>
         <li>Machine learning: feature engineering, model evaluation, and time series</li>
         <li>AI-assisted development tools and workflow automation</li>
       </ul>
