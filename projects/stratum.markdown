@@ -6,7 +6,7 @@ permalink: /projects/stratum/
 mermaid: true
 ---
 
-Stratum is a way to run notes, photos, home automation, or a small private lab on machines you control, without rebuilding the setup from memory. [vmboot](https://github.com/pyt3r/stratum-vmboot) is the command-line tool that turns one inventory file into Debian VMs with Docker and Tailscale access.
+Stratum lets you run your own private cloud. Host the apps you choose, such as notes, photos, and private LLMs, on spare computers at home, a Linux server you rent, or a mix of both. [vmboot](https://github.com/pyt3r/stratum-vmboot) is the command-line tool that turns one inventory file into Debian VMs with Docker and Tailscale access.
 
 ## The problem
 
@@ -20,21 +20,39 @@ Describe the environment once in `vm/inventory.toml`. Then provision, connect, a
 
 - **A personal notes server.** The first [stratum-examples](https://github.com/pyt3r/stratum-examples) lab boots notes on one VM, with Tailscale and Caddy in front.
 - **Other worked labs.** Split notes across VMs, recover from a crash, edit on the host, publish through a private registry, or run a house dashboard and a cold-chain control tower.
-- **The same lab on macOS and Linux.** QEMU on macOS and libvirt on Linux boot the same published boxes. Guests are amd64: full speed on Intel or AMD, slower under emulation elsewhere.
+- **The same lab on macOS and Linux.** QEMU on macOS and libvirt on Linux boot the same published boxes. Guests are amd64 Debian. They run at full speed on Intel or AMD. On Apple Silicon, QEMU emulates that amd64 guest, so boot and app start are slower. The same box still boots. arm64 boxes are not supported.
 
 ## Architecture
 
 ```mermaid
 flowchart TB
-  you["You: CLI commands and inventory"]
-  cli["vmboot: parse inventory, manage lifecycle, configure guests"]
-  host["Host: Vagrant + QEMU on macOS, Vagrant + libvirt on Linux"]
-  guests["Debian guests: Docker, Tailscale, guest config"]
+  you["You: CLI, inventory, browser"]
+  cli["vmboot"]
+  host["Host: Vagrant"]
+  qemu["macOS: QEMU"]
+  libvirt["Linux: libvirt"]
+  guest["Debian guest: Docker, Tailscale, guest config"]
   apps["Apps: Compose, Caddy, optional Komodo"]
-  you --> cli --> host --> guests --> apps
+  tailnet["Tailscale tailnet"]
+
+  you --> cli --> host
+  host --> qemu --> guest
+  host --> libvirt --> guest
+  guest --> apps
+  you --> tailnet --> guest
 ```
 
-Host commands such as `vmboot create` and `vmboot start` run on the machine that owns the VM and wrap Vagrant. Guest commands such as `vmboot guest update` run inside the VM and manage Docker Compose. An admin VM with Komodo and a private registry VM are optional.
+Host commands such as `vmboot create` and `vmboot start` run on the machine that owns the VM and wrap Vagrant. Guest commands such as `vmboot guest update` run inside the VM and manage Docker Compose. You open the app over the Tailscale tailnet. An admin VM with Komodo and a private registry VM are optional.
+
+## Design philosophy
+
+The job is a small local lab: Debian VMs, Docker, Tailscale, and Compose. Inventory is a local file. There is no remote state backend.
+
+One CLI covers host lifecycle and guest config, so a first lab can start from `vmboot setup`, `vmboot init`, and `vmboot create`. Vagrant is the current VM backend. Host commands such as `vmboot create` wrap Vagrant on the machine that owns the VM. Guest commands such as `vmboot guest update` run Compose inside the VM.
+
+Secrets stay in gitignored `secrets/`. Each guest gets its own Tailscale OAuth client, limited to that guest's tag.
+
+Terraform, Ansible, and Nix remain the right tools for cloud fleets, config drift, and package graphs. Stratum is the smaller loop: describe the lab, create it, open the app, tear it down.
 
 ## From define to operate
 
